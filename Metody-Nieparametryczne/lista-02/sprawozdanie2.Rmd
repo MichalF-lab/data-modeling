@@ -1,0 +1,113 @@
+---
+title: "Lista3"
+output: pdf_document
+date: "2026-11-24"
+---
+
+```{r setup, include=FALSE}
+set.seed(275651)
+alpha <- 0.05
+N <- c(20,50,100)
+M <- 10000
+delta <- c(0, 0.25, 0.5)
+```
+
+```{r}
+testperson <- function(x,y,alpha = 0.05){
+  n <- length(x)
+  rho <- cor(x,y)
+  s <- rho*sqrt((n-2)/(1-rho**2))
+  return((s > qt(1-alpha, df=n-2)))
+}
+
+Sv <- function(s, n){
+  return(qnorm(s/(n+1)))
+}
+testvow <- function(x,y,alpha = 0.05){
+ n <- length(x)
+ S <- sum(Sv(rank(x),n)*Sv(rank(y),n))
+ A <- Sv(1:n,n)
+ a <- mean(A)
+ siqma2 <- sum((A-a)**2)/(n-1)
+ E <- n*a**2
+ v <- (n-1)*siqma2**2
+ S <- (S-E)/sqrt(v)
+ return(S>qnorm(1-alpha))
+}
+
+Sp <- function(s, n){
+  return(s)
+}
+
+testsp <- function(x,y,alpha = 0.05){
+ n <- length(x)
+ S <- sum(Sp(rank(x),n)*Sp(rank(y),n))
+ A <- Sp(1:n,n)
+ a <- mean(A)
+ siqma2 <- sum((A-a)**2)/(n-1)
+ E <- n*a**2
+ v <- (n-1)*siqma2**2
+ S <- (S-E)/sqrt(v)
+ return(S>qnorm(1-alpha))
+}
+
+
+symulacja <- function(f, g, h){
+  zapis <- c()
+  for (n in N){
+    for (d in delta){
+      countpe <- 0
+      countvow <- 0
+      countsp <- 0
+      for (j in 1:M){
+        z <- h(n)
+        x <- f(n) + d*z
+        y <- g(n) + d*z
+
+        countpe <- countpe + testperson(x, y)
+        countvow <- countvow + testvow(x, y)
+        countsp <- countsp + testsp(x, y)
+      }
+      zapis <- rbind(zapis, c(n, d, countpe/M, countvow/M, countsp/M))
+    }
+  }
+  return(zapis)
+}
+```
+
+```{r}
+N01 <- function(n){rnorm(n, 0, 1)}
+N02 <- function(n){rnorm(n, 0, 2)}
+G21 <- function(n){rgamma(n, shape=2, scale=1)}
+G021 <- function(n){rgamma(n, shape=0.2, scale=1)}
+G051 <- function(n){rgamma(n, shape=0.5, scale=1)}
+```
+
+
+```{r}
+ext1 <- symulacja(N01,N01,N01)
+ext1
+```
+
+```{r}
+ext2 <- symulacja(N01,N02,N01)
+ext2
+```
+
+```{r}
+ext3 <- symulacja(G21,G21,G21)
+ext3
+```
+
+```{r}
+ext4 <- symulacja(G021,G21,G051)
+ext4
+```
+
+# 1 Testy zachowuja poziom isttności dla delty = 0 dobrze jezeli sa spełnione założenia o normalnosci a gdy to nie jest sepłnione person sie rozjedza
+
+# 2 Moc rośnie z delta
+
+# 3 Test Spermana jest lepszy od test oparty na próbkowym współczynniku korelacji Pearsona dla danych nienalżących do rozkładu normalnego 
+
+# 4 Dla rozkładów normalnych największą moc ma person a dla rozzkładów gamma ma zdecydownia mniejszą moc niż pozostałe dwa
