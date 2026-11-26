@@ -16,7 +16,7 @@ Repozytorium łączy pięć projektów z zakresu modelowania danych i statystyki
 | [`Analiza-Przezycia/`](./Analiza-Przezycia) | Modele przeżycia: Kaplan-Meier, Cox PH, Weibull AFT, proportional odds |
 | [`Statystyka/`](./Statystyka) | Statystyka zaawansowana: dopasowanie rozkładów, testy zgodności, przedziały ufności, regresja |
 | [`Regresja-Liniowa/`](./Regresja-Liniowa) | Regresja prosta i wielokrotna (MNK, VIF, selekcja krokowa), estymacja nieliniowa Gaussa-Newtona, regresja logistyczna/probitowa, regresja kwantylowa |
-| [`Metody-Nieparametryczne/`](./Metody-Nieparametryczne) | Testy nieparametryczne, m.in. porównanie mocy testów Wilcoxona i t-Studenta (Monte Carlo) |
+| [`Metody-Nieparametryczne/`](./Metody-Nieparametryczne) | Testy nieparametryczne: porównanie mocy testów Wilcoxona i t-Studenta oraz rangowych testów niezależności (Monte Carlo) |
 
 ## 🛠️ Technologie
 
